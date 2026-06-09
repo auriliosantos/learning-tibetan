@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 1: The Tibetan Alphabet - Row 1 | Classical Tibetan</title>
+  <!-- Google Fonts: Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #f59e0b; /* Amber */
+      --primary-hover: #d97706;
+      --accent: #8b5cf6; /* Violet */
+      --success: #10b981;
+      --error: #ef4444;
+      --font-display: 'Outfit', sans-serif;
+      --font-body: 'Inter', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 3rem;
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 2rem;
+    }
+
+    .lesson-meta {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #f59e0b 0%, #a855f7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1rem;
+    }
+
+    .intro-card {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border: 1px solid var(--card-border);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+    }
+
+    h2 {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 2rem 0 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    p {
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      font-size: 1.05rem;
+    }
+
+    .highlight {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Consonants Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .letter-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 1rem;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .letter-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--accent);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .letter-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 10px 20px -5px rgba(139, 92, 246, 0.2);
+    }
+
+    .letter-card:hover::before {
+      opacity: 1;
+    }
+
+    .tibetan-glyph {
+      font-size: 4.5rem;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+      font-family: 'Tibetan Machine Uni', 'Microsoft Himalaya', 'Arial Unicode MS', sans-serif;
+    }
+
+    .wylie {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .ipa {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Explanation list */
+    ul {
+      margin-left: 1.5rem;
+      margin-bottom: 1.5rem;
+      color: var(--text-muted);
+    }
+
+    li {
+      margin-bottom: 0.5rem;
+    }
+
+    /* Interactive Quiz Section */
+    .quiz-container {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 1rem;
+      padding: 2rem;
+      margin-top: 3rem;
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    .quiz-title {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 0.5rem;
+    }
+
+    .quiz-question {
+      margin-bottom: 1.5rem;
+    }
+
+    .question-text {
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .option-btn {
+      background: var(--bg);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      padding: 1rem;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: left;
+    }
+
+    .option-btn:hover {
+      border-color: var(--primary);
+      background: rgba(245, 158, 11, 0.05);
+    }
+
+    .option-btn.correct {
+      background: rgba(16, 185, 129, 0.1);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .option-btn.incorrect {
+      background: rgba(239, 68, 68, 0.1);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .quiz-feedback {
+      margin-top: 1rem;
+      min-height: 24px;
+      font-weight: 500;
+      font-size: 1rem;
+    }
+
+    .quiz-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 2rem;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--bg);
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .citation-box {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      border-left: 3px solid var(--accent);
+      padding-left: 1rem;
+      margin: 2rem 0;
+    }
+
+    .citation-box a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .citation-box a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      margin-top: 4rem;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--card-border);
+      padding-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="lesson-meta">Lesson 0001 • Classical Tibetan</div>
+    <h1>The Foundation: Row 1 Consonants</h1>
+    <p>Welcome to your first step in reading Classical Tibetan. In this lesson, we introduce the <strong>Uchen</strong> script and learn the first four letters of the alphabet.</p>
+  </header>
+
+  <div class="intro-card">
+    <h2 style="margin-top: 0;">Script & Transliteration</h2>
+    <p>Classical Tibetan uses the <span class="highlight">Uchen</span> (<em>dbu-can</em>, meaning "with a head") script, characterized by strong horizontal lines at the top of each letter. Because the script does not match the Latin alphabet, scholars use <span class="highlight">Wylie Transliteration</span>—a system that translates each Tibetan character into Roman letters without losing spelling information.</p>
+    <p><strong>Crucial Rule:</strong> Every base Tibetan consonant has an inherent vowel sound <strong>"a"</strong> (pronounced like "ah" in "father"). Vowel signs are added only to change this default vowel.</p>
+  </div>
+
+  <h2>Row 1 (The Gutturals)</h2>
+  <p>The first four letters of the Tibetan alphabet are pronounced in the back of the throat (guttural sounds). Row 1 goes from left to right as follows:</p>
+
+  <div class="grid">
+    <!-- Card 1: ka -->
+    <div class="letter-card">
+      <div class="tibetan-glyph">ཀ</div>
+      <div class="wylie">ka</div>
+      <div class="ipa">/ka/</div>
+      <div class="desc">High-tone, flat, unaspirated (like the 'k' in "skate").</div>
+    </div>
+
+    <!-- Card 2: kha -->
+    <div class="letter-card">
+      <div class="tibetan-glyph">ཁ</div>
+      <div class="wylie">kha</div>
+      <div class="ipa">/kʰa/</div>
+      <div class="desc">High-tone, flat, strongly aspirated (like the 'k' in "kite").</div>
+    </div>
+
+    <!-- Card 3: ga -->
+    <div class="letter-card">
+      <div class="tibetan-glyph">ག</div>
+      <div class="wylie">ga</div>
+      <div class="ipa">/ɡa/ or /kʰa/ (low)</div>
+      <div class="desc">Low-tone, slightly aspirated (sounds like a low 'k' or soft 'g').</div>
+    </div>
+
+    <!-- Card 4: nga -->
+    <div class="letter-card">
+      <div class="tibetan-glyph">ང</div>
+      <div class="wylie">nga</div>
+      <div class="ipa">/ŋa/</div>
+      <div class="desc">Low-tone, nasal sound (like the 'ng' in "sing" or "running").</div>
+    </div>
+  </div>
+
+  <h2>Pronunciation Nuances</h2>
+  <ul>
+    <li><strong>Tone:</strong> Tibetan is a tonal language. <strong>ka</strong> and <strong>kha</strong> are high-pitched, while <strong>ga</strong> and <strong>nga</strong> are low-pitched. High tones sound slightly tense or elevated; low tones sound relaxed and deep.</li>
+    <li><strong>Aspiration:</strong> Aspiration is the puff of air released when speaking a consonant. Hold your hand in front of your mouth: saying <strong>kha</strong> should release a distinct puff of air, while <strong>ka</strong> should not.</li>
+    <li><strong>The Letter "nga" (ང):</strong> In English, we only use the "ng" sound at the end of syllables (like "song"). In Tibetan, <strong>nga</strong> frequently starts syllables and words. Practice pronouncing "ng" and immediately transitioning into "ah" (<em>ng-ah</em>).</li>
+  </ul>
+
+  <div class="citation-box">
+    <strong>References for Further Study:</strong>
+    <ul>
+      <li>Joe B. Wilson, <em>Translating Buddhism from Tibetan</em>, Chapter 1 (The Alphabet).</li>
+      <li>To practice listening to native pronunciation, check out the audio guides on the <a href="https://ryi.org/" target="_blank" rel="noopener noreferrer">Rangjung Yeshe Institute</a> or search "Tibetan alphabet row 1" on YouTube.</li>
+    </ul>
+  </div>
+
+  <!-- Interactive Quiz -->
+  <div class="quiz-container">
+    <div class="quiz-title">Interactive Check: Test Your Knowledge</div>
+    <div class="quiz-question">
+      <div class="question-text" id="questionText">Loading question...</div>
+      <div class="options-grid" id="optionsGrid">
+        <!-- Options generated by JS -->
+      </div>
+    </div>
+    <div class="quiz-feedback" id="quizFeedback"></div>
+    <div class="quiz-actions">
+      <div id="quizScore" style="font-weight: 600;">Score: 0/0</div>
+      <button class="btn-primary" id="nextBtn" style="display: none;" onclick="loadNextQuestion()">Next Question</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>Ready to move forward? Once you complete the quiz and feel comfortable, return to the chat interface and let me know!</p>
+    <p style="margin-top: 0.5rem; font-size: 0.8rem; color: var(--text-muted);">Remember, you can ask follow-up questions to your AI teacher in the chat at any time.</p>
+  </footer>
+
+  <script>
+    const quizData = [
+      {
+        question: "Which of the following is the Tibetan glyph for Wylie 'ka'?",
+        options: ["ཀ", "ཁ", "ག", "ང"],
+        answer: "ཀ",
+        explanation: "ཀ is 'ka', the first letter of Row 1. It is a high-tone, unaspirated sound."
+      },
+      {
+        question: "How is the letter 'ཁ' (kha) transliterated in the Wylie system?",
+        options: ["ka", "kha", "ga", "nga"],
+        answer: "kha",
+        explanation: "ཁ is 'kha', which is the high-tone, aspirated counterpart of 'ka'."
+      },
+      {
+        question: "What distinguishes 'ཀ' (ka) from 'ཁ' (kha) in pronunciation?",
+        options: [
+          "Aspiration: 'kha' is pronounced with a strong puff of air, while 'ka' is not.",
+          "Tone: 'ka' is high tone, while 'kha' is low tone.",
+          "Nasalization: 'kha' is nasal, while 'ka' is a plosive.",
+          "Vowel sound: 'ka' ends in 'ah', while 'kha' ends in 'eh'."
+        ],
+        answer: "Aspiration: 'kha' is pronounced with a strong puff of air, while 'ka' is not.",
+        explanation: "Both are high-tone, but ཁ (kha) is aspirated (breath of air) and ཀ (ka) is unaspirated."
+      },
+      {
+        question: "Which glyph represents the low-tone nasal consonant 'nga'?",
+        options: ["ཀ", "ཁ", "ག", "ང"],
+        answer: "ང",
+        explanation: "ང represents 'nga', which is the low-tone nasal consonant in the first row."
+      },
+      {
+        question: "In Classical Tibetan, what is the default vowel sound inherent in every base consonant?",
+        options: ["i (ee)", "u (oo)", "a (ah)", "o (oh)"],
+        answer: "a (ah)",
+        explanation: "Every base consonant has an inherent 'a' sound unless modified by an explicit vowel sign."
+      }
+    ];
+
+    let currentQuestionIdx = 0;
+    let score = 0;
+    let answered = false;
+
+    const questionTextEl = document.getElementById("questionText");
+    const optionsGridEl = document.getElementById("optionsGrid");
+    const feedbackEl = document.getElementById("quizFeedback");
+    const scoreEl = document.getElementById("quizScore");
+    const nextBtnEl = document.getElementById("nextBtn");
+
+    function loadQuestion() {
+      answered = false;
+      feedbackEl.textContent = "";
+      feedbackEl.style.color = "";
+      nextBtnEl.style.display = "none";
+      optionsGridEl.innerHTML = "";
+
+      const currentQ = quizData[currentQuestionIdx];
+      questionTextEl.textContent = `Question ${currentQuestionIdx + 1}: ${currentQ.question}`;
+      scoreEl.textContent = `Score: ${score}/${quizData.length}`;
+
+      currentQ.options.forEach(option => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.textContent = option;
+        btn.onclick = () => selectOption(btn, option);
+        optionsGridEl.appendChild(btn);
+      });
+    }
+
+    function selectOption(button, selectedVal) {
+      if (answered) return;
+      answered = true;
+
+      const currentQ = quizData[currentQuestionIdx];
+      const isCorrect = (selectedVal === currentQ.answer);
+
+      const buttons = optionsGridEl.getElementsByTagName("button");
+      for (let btn of buttons) {
+        if (btn.textContent === currentQ.answer) {
+          btn.classList.add("correct");
+        } else if (btn === button && !isCorrect) {
+          btn.classList.add("incorrect");
+        }
+      }
+
+      if (isCorrect) {
+        score++;
+        feedbackEl.textContent = `Correct! ${currentQ.explanation}`;
+        feedbackEl.style.color = "var(--success)";
+      } else {
+        feedbackEl.textContent = `Incorrect. ${currentQ.explanation}`;
+        feedbackEl.style.color = "var(--error)";
+      }
+
+      scoreEl.textContent = `Score: ${score}/${quizData.length}`;
+      nextBtnEl.style.display = "block";
+    }
+
+    function loadNextQuestion() {
+      currentQuestionIdx++;
+      if (currentQuestionIdx < quizData.length) {
+        loadQuestion();
+      } else {
+        // Quiz finished
+        questionTextEl.textContent = "Well done! You've completed the quiz.";
+        optionsGridEl.innerHTML = "";
+        feedbackEl.textContent = `Final Score: ${score} out of ${quizData.length}.`;
+        feedbackEl.style.color = "var(--primary)";
+        nextBtnEl.style.display = "none";
+      }
+    }
+
+    // Init
+    loadQuestion();
+  </script>
+</body>
+</html>

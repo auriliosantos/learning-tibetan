@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reference: The Tibetan Consonants Cheat Sheet</title>
+  <!-- Google Fonts: Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card-bg: #111827;
+      --card-border: #1f2937;
+      --text: #f3f4f6;
+      --text-muted: #6b7280;
+      --primary: #d97706; /* Amber */
+      --accent: #6d28d9; /* Violet */
+      --active-bg: #1e1b4b;
+      --active-border: #4338ca;
+      --font-display: 'Outfit', sans-serif;
+      --font-body: 'Inter', sans-serif;
+    }
+
+    @media print {
+      body {
+        background: white !important;
+        color: black !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .grid-30 {
+        gap: 5px !important;
+      }
+      .cell {
+        border: 1px solid #ccc !important;
+        background: none !important;
+        color: black !important;
+      }
+      .cell.active {
+        background: #f3f4f6 !important;
+        border: 2px solid black !important;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.5;
+      padding: 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .print-btn {
+      background: var(--accent);
+      color: var(--text);
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 0.375rem;
+      cursor: pointer;
+      font-weight: 600;
+      font-family: var(--font-display);
+      transition: opacity 0.2s;
+    }
+
+    .print-btn:hover {
+      opacity: 0.9;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 1.5rem 0 1rem;
+      border-left: 3px solid var(--primary);
+      padding-left: 0.5rem;
+    }
+
+    /* Grid layout for the 30 consonants (7.5 rows of 4 consonants plus 2 final) */
+    /* Traditionally arranged in 8 rows: 7 rows of 4, and 1 row of 2 */
+    .grid-30 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .cell {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 0.5rem;
+      padding: 1rem;
+      text-align: center;
+      opacity: 0.4;
+      transition: all 0.2s ease;
+    }
+
+    .cell.active {
+      opacity: 1;
+      background: var(--active-bg);
+      border-color: var(--active-border);
+      box-shadow: 0 0 12px rgba(67, 56, 202, 0.2);
+    }
+
+    .cell-glyph {
+      font-size: 2.5rem;
+      font-family: 'Tibetan Machine Uni', 'Microsoft Himalaya', 'Arial Unicode MS', sans-serif;
+      margin-bottom: 0.25rem;
+    }
+
+    .cell-wylie {
+      font-weight: 700;
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+
+    .cell-phonetic {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Tone & Aspiration Legend */
+    .legend-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .legend-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      padding: 1rem;
+      border-radius: 0.5rem;
+    }
+
+    .legend-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+      color: var(--primary);
+    }
+
+    .legend-text {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Vowels Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 2rem;
+    }
+
+    th, td {
+      border: 1px solid var(--card-border);
+      padding: 0.75rem;
+      text-align: left;
+    }
+
+    th {
+      background-color: var(--card-bg);
+      color: var(--text);
+      font-family: var(--font-display);
+    }
+
+    td {
+      color: var(--text-muted);
+    }
+
+    .tibetan-inline {
+      font-size: 1.8rem;
+      font-family: 'Tibetan Machine Uni', 'Microsoft Himalaya', 'Arial Unicode MS', sans-serif;
+      color: var(--text);
+      line-height: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>
+      <h1>Classical Tibetan Consonant Grid</h1>
+      <div class="subtitle">Reference Sheet • Highlighted: Current Knowledge</div>
+    </div>
+    <button class="print-btn no-print" onclick="window.print()">Print PDF</button>
+  </header>
+
+  <div class="legend-container">
+    <div class="legend-card">
+      <div class="legend-title">Row & Column Layout</div>
+      <div class="legend-text">
+        The alphabet is structured in 8 rows. Row 1-7 contain 4 consonants each, representing sound groups (Gutturals, Palatals, Cerebrals, Dentals, Labials, Affricates, Semivowels/Sibilants, and the final 2).
+      </div>
+    </div>
+    <div class="legend-card">
+      <div class="legend-title">Standard Vowel Rule</div>
+      <div class="legend-text">
+        Every consonant implicitly contains the vowel <strong>"a"</strong> (/a/). To express other vowels (i, u, e, o), diacritics are added above or below the base letter.
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">The 30 Consonants</div>
+  
+  <div class="grid-30">
+    <!-- Row 1: Active -->
+    <div class="cell active">
+      <div class="cell-glyph">ཀ</div>
+      <div class="cell-wylie">ka</div>
+      <div class="cell-phonetic">High, Unaspirated</div>
+    </div>
+    <div class="cell active">
+      <div class="cell-glyph">ཁ</div>
+      <div class="cell-wylie">kha</div>
+      <div class="cell-phonetic">High, Aspirated</div>
+    </div>
+    <div class="cell active">
+      <div class="cell-glyph">ག</div>
+      <div class="cell-wylie">ga</div>
+      <div class="cell-phonetic">Low, Soft G/K</div>
+    </div>
+    <div class="cell active">
+      <div class="cell-glyph">ང</div>
+      <div class="cell-wylie">nga</div>
+      <div class="cell-phonetic">Low, Nasal</div>
+    </div>
+
+    <!-- Row 2: Inactive -->
+    <div class="cell">
+      <div class="cell-glyph">ཅ</div>
+      <div class="cell-wylie">ca</div>
+      <div class="cell-phonetic">High, Unaspirated</div>
+    </div>
+    <div class="cell">
+      <div class="cell-glyph">ཆ</div>
+      <div class="cell-wylie">cha</div>
+      <div class="cell-phonetic">High, Aspirated</div>
+    </div>
+    <div class="cell">
+      <div class="cell-glyph">ཇ</div>
+      <div class="cell-wylie">ja</div>
+      <div class="cell-phonetic">Low, Soft J/CH</div>
+    </div>
+    <div class="cell">
+      <div class="cell-glyph">ཉ</div>
+      <div class="cell-wylie">nya</div>
+      <div class="cell-phonetic">Low, Nasal</div>
+    </div>
+
+    <!-- Row 3: Inactive -->
+    <div class="cell">
+      <div class="cell-glyph">ཏ</div>
+      <div class="cell-wylie">ta</div>
+      <div class="cell-phonetic">High, Unaspirated</div>
+    </div>
+    <div class="cell">
+      <div class="cell-glyph">ཐ</div>
+      <div class="cell-wylie">tha</div>
+      <div class="cell-phonetic">High, Aspirated</div>
+    </div>
+    <div class="cell">
+      <div class="cell-glyph">ད</div>
+      <div class="cell-wylie">da</div>
+      <div class="cell-phonetic">Low, Soft D/T</div>
+    </div>
+    <div class="cell">
+      <div class="cell-glyph">ན</div>
+      <div class="cell-wylie">na</div>
+      <div class="cell-phonetic">Low, Nasal</div>
+    </div>
+
+    <!-- Row 4: Inactive -->
+    <div class="cell">
+      <div class="cell-glyph">པ</div>
+      <div class="cell-wylie">pa</div>
+      <div class="cell-phonetic">High, Unaspirated</div>
+    </div>
+    <div class="cell">
+      <div class="cell-glyph">ཕ</div>
+      <div class="cell-wylie">pha</div>
+      <div class="cell-phonetic">High, Aspirated</div>
+    </div>
+    <div class="cell">
+      <div class="cell-glyph">བ</div>
+      <div class="cell-wylie">ba</div>
+      <div class="cell-phonetic">Low, Soft B/P</div>
+    </div>
+    <div class="cell">
+      <div class="cell-glyph">མ</div>
+      <div class="cell-wylie">ma</div>
+      <div class="cell-phonetic">Low, Nasal</div>
+    </div>
+
+    <!-- Row 5: Inactive -->
+    <div class="cell">
+      <div class="cell-glyph">ཙ</div>
+      <div class="cell-wylie">tsa</div>
+      <div class="cell-phonetic">High, Unaspirated</div>
+    </div>
+    <div class="cell">
+      <div class="cell-glyph">ཚ</div>
+      <div class="cell-wylie">tsha</div>
+      <div class="cell-phonetic">High, Aspirated</div>
+    </div>
+    <div class="cell">
+      <div class="cell-glyph">ཛ</div>
+      <div class="cell-wylie">dza</div>
+      <div class="cell-phonetic">Low, Soft DZ/TS</div>
+    </div>
+    <div class="cell">
+      <div class="cell-glyph">ཝ</div>
+      <div class="cell-wylie">wa</div>
+      <div class="cell-phonetic">Low, Semivowel</div>
+    </div>
+
+    <!-- Row 6: Inactive -->
+    <div class="cell">
+      <div class="cell-glyph">ཞ</div>
+      <div class="cell-wylie">zha</div>
+      <div class="cell-phonetic">Low, Soft SH/ZH</div>
+    </div>
+    <div class="cell">
+      <div class="cell-glyph">ཟ</div>
+      <div class="cell-wylie">za</div>
+      <div class="cell-phonetic">Low, Sibilant</div>
+    </div>
+    <div class="cell">
+      <div class="cell-glyph">འ</div>
+      <div class="cell-wylie">'a</div>
+      <div class="cell-phonetic">Low, A-chung</div>
+    </div>
+    <div class="cell">
+      <div class="cell-glyph">ཡ</div>
+      <div class="cell-wylie">ya</div>
+      <div class="cell-phonetic">Low, Semivowel</div>
+    </div>
+
+    <!-- Row 7: Inactive -->
+    <div class="cell">
+      <div class="cell-glyph">ར</div>
+      <div class="cell-wylie">ra</div>
+      <div class="cell-phonetic">Low, Semivowel</div>
+    </div>
+    <div class="cell">
+      <div class="cell-glyph">ལ</div>
+      <div class="cell-wylie">la</div>
+      <div class="cell-phonetic">Low, Semivowel</div>
+    </div>
+    <div class="cell">
+      <div class="cell-glyph">ཤ</div>
+      <div class="cell-wylie">sha</div>
+      <div class="cell-phonetic">High, Sibilant</div>
+    </div>
+    <div class="cell">
+      <div class="cell-glyph">ས</div>
+      <div class="cell-wylie">sa</div>
+      <div class="cell-phonetic">High, Sibilant</div>
+    </div>
+
+    <!-- Row 8: Inactive (Last 2) -->
+    <div class="cell">
+      <div class="cell-glyph">ཧ</div>
+      <div class="cell-wylie">ha</div>
+      <div class="cell-phonetic">High, Aspirate</div>
+    </div>
+    <div class="cell">
+      <div class="cell-glyph">ཨ</div>
+      <div class="cell-wylie">a</div>
+      <div class="cell-phonetic">High, Neutral Vowel</div>
+    </div>
+    <!-- Spacers to maintain grid layout -->
+    <div style="grid-column: span 2;"></div>
+  </div>
+
+  <div class="section-title">The Four Vowel Signs (Diacritics)</div>
+  <p style="color: var(--text-muted); margin-bottom: 1rem;">Attached to the base consonant <strong>ཀ (ka)</strong> to demonstrate:</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Vowel Name (Wylie)</th>
+        <th>Sign Placement</th>
+        <th>Example Glyph</th>
+        <th>Wylie Translit.</th>
+        <th>Pronunciation (approx.)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>gigu</strong> (gi-gu)</td>
+        <td>Above</td>
+        <td class="tibetan-inline">ཀི</td>
+        <td>ki</td>
+        <td>like 'ee' in "see"</td>
+      </tr>
+      <tr>
+        <td><strong>zhabkyu</strong> (zhabs-kyu)</td>
+        <td>Below</td>
+        <td class="tibetan-inline">ཀུ</td>
+        <td>ku</td>
+        <td>like 'oo' in "cool"</td>
+      </tr>
+      <tr>
+        <td><strong>drengbu</strong> ('greng-bu)</td>
+        <td>Above</td>
+        <td class="tibetan-inline">ཀེ</td>
+        <td>ke</td>
+        <td>like 'ay' in "say"</td>
+      </tr>
+      <tr>
+        <td><strong>naro</strong> (na-ro)</td>
+        <td>Above</td>
+        <td class="tibetan-inline">ཀོ</td>
+        <td>ko</td>
+        <td>like 'o' in "so"</td>
+      </tr>
+    </tbody>
+  </table>
+
+</body>
+</html>
